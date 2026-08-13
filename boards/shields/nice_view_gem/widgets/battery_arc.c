@@ -2,12 +2,12 @@
 #include "battery_arc.h"
 #include "../assets/custom_fonts.h"
 
-#define DOT_RADIUS      2
+#define DOT_RADIUS      3
 #define BATTERY_DOTS    10
 
 static const lv_point_t bat_dots_left[BATTERY_DOTS] = {
-    { 21, 47}, { 19, 40}, { 21, 33}, { 26, 27}, { 32, 24},
-    { 40, 24}, { 46, 27}, { 51, 33}, { 53, 40}, { 51, 47},
+    { 14, 41}, { 12, 31}, { 14, 20}, { 21, 12}, { 31,  8},
+    { 41,  8}, { 51, 12}, { 58, 20}, { 60, 31}, { 58, 41},
 };
 
 static void draw_dot(lv_obj_t *canvas, int cx, int cy, int r, bool filled)
@@ -48,13 +48,13 @@ static void draw_battery_labels(lv_obj_t *canvas, uint8_t level)
 
     lv_draw_label_dsc_t label_dsc;
     init_label_dsc(&label_dsc, LVGL_FOREGROUND, &quinquefive_12, LV_TEXT_ALIGN_CENTER);
-    lv_canvas_draw_text(canvas, 17, 32, 39, &label_dsc, "L");
+    lv_canvas_draw_text(canvas, 9, 19, 56, &label_dsc, "L");
 
     char buf[8];
     snprintf(buf, sizeof(buf), "%d", level);
     lv_draw_label_dsc_t label_dsc_txt;
     init_label_dsc(&label_dsc_txt, LVGL_FOREGROUND, &quinquefive_8, LV_TEXT_ALIGN_CENTER);
-    lv_canvas_draw_text(canvas, 17, 42, 39, &label_dsc_txt, buf);
+    lv_canvas_draw_text(canvas, 9, 33, 56, &label_dsc_txt, buf);
 }
 
 void draw_battery_status(lv_obj_t *canvas, const struct status_state *state) {
