@@ -1,10 +1,10 @@
 #include <zephyr/kernel.h>
 #include "profile_arc.h"
 
-#define BT_DOT_X        126
+#define BT_DOT_X        128
 #define BT_DOT_START_Y  105
-#define BT_DOT_SIZE     8
-#define BT_DOT_SPACING  10
+#define BT_DOT_SIZE     6
+#define BT_DOT_SPACING  7
 #define BT_N_PROFILES   5
 
 static void draw_filled_rect(lv_obj_t *canvas, int x, int y, int w, int h, lv_color_t color) {

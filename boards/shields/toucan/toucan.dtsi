@@ -125,7 +125,7 @@
 #ifdef TOUCAN_WIN_MODE
             bindings = <&kp LG(TAB)>, <&kp LG(RIGHT)>, <&kp LG(D)>, <&kp LG(LEFT)>;
 #else
-            bindings = <&kp LC(UP)>, <&kp LC(RIGHT)>, <&kp LC(DOWN)>, <&kp LC(LEFT)>;
+            bindings = <&kp LC(UP)>, <&kp LC(LEFT)>, <&kp LC(DOWN)>, <&kp LC(RIGHT)>;
 #endif
         };
     };

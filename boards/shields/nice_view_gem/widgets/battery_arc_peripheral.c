@@ -2,12 +2,12 @@
 #include "battery_arc_peripheral.h"
 #include "../assets/custom_fonts.h"
 
-#define DOT_RADIUS      3
+#define DOT_RADIUS      2
 #define BATTERY_DOTS    10
 
 static const lv_point_t bat_dots_peripheral[BATTERY_DOTS] = {
-    { 86, 53}, { 84, 43}, { 86, 32}, { 93, 24}, {103, 20},
-    {113, 20}, {123, 24}, {130, 32}, {132, 43}, {130, 53},
+    { 93, 47}, { 91, 40}, { 93, 33}, { 98, 27}, {104, 24},
+    {112, 24}, {118, 27}, {123, 33}, {125, 40}, {123, 47},
 };
 
 static void draw_dot_peripheral(lv_obj_t *canvas, int cx, int cy, int r, bool filled)
@@ -46,13 +46,13 @@ static void draw_battery_labels_peripheral(lv_obj_t *canvas, uint8_t level)
 {
     lv_draw_label_dsc_t label_dsc;
     init_label_dsc(&label_dsc, LVGL_FOREGROUND, &quinquefive_12, LV_TEXT_ALIGN_CENTER);
-    lv_canvas_draw_text(canvas, 81, 31, 56, &label_dsc, "R");
+    lv_canvas_draw_text(canvas, 89, 32, 39, &label_dsc, "R");
 
     char buf[8];
     snprintf(buf, sizeof(buf), "%d", level);
     lv_draw_label_dsc_t label_dsc_txt;
     init_label_dsc(&label_dsc_txt, LVGL_FOREGROUND, &quinquefive_8, LV_TEXT_ALIGN_CENTER);
-    lv_canvas_draw_text(canvas, 81, 45, 56, &label_dsc_txt, buf);
+    lv_canvas_draw_text(canvas, 89, 42, 39, &label_dsc_txt, buf);
 }
 
 void draw_battery_peripheral_status(lv_obj_t *canvas, const struct status_state *state) {
