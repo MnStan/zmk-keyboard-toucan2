@@ -11,6 +11,7 @@ LOG_MODULE_DECLARE(zmk, CONFIG_ZMK_LOG_LEVEL);
 #define WPM_PANIC   80  // wpm threshold for the sweating reaction
 
 LV_IMG_DECLARE(pepe_icon);
+LV_IMG_DECLARE(pepe_icon_sleep);
 
 static int8_t bounce_offset = 0;
 
@@ -33,7 +34,8 @@ void draw_chart_status(lv_obj_t *canvas, const struct status_state *state)
 
     lv_draw_img_dsc_t img_dsc;
     lv_draw_img_dsc_init(&img_dsc);
-    lv_canvas_draw_img(canvas, PEPE_X, PEPE_Y + bounce_offset, &pepe_icon, &img_dsc);
+    const lv_img_dsc_t *frame = (state->wpm == 0) ? &pepe_icon_sleep : &pepe_icon;
+    lv_canvas_draw_img(canvas, PEPE_X, PEPE_Y + bounce_offset, frame, &img_dsc);
 
     if (state->wpm == 0) {
         // idle - taking a nap
